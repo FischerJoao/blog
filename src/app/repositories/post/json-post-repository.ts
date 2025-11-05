@@ -11,7 +11,14 @@ const JSON_POST_FILE_PATH = resolve(
   "seed",
   "posts.json"
 );
+
+const SIMULATE = 0;
+
 export class JsonPostRepository implements PostRepository {
+  async simulateDelay() {
+    return new Promise((resolve) => setTimeout(resolve, SIMULATE));
+  }
+
   private async readFromDisk(): Promise<PostModel[]> {
     const jsonContent = await readFile(JSON_POST_FILE_PATH, "utf-8");
     const parsedJson = JSON.parse(jsonContent);
@@ -20,11 +27,14 @@ export class JsonPostRepository implements PostRepository {
   }
 
   async findAll(): Promise<PostModel[]> {
+    await this.simulateDelay();
     const posts = await this.readFromDisk();
     return posts;
   }
 
   async findById(id: string): Promise<PostModel> {
+    await this.simulateDelay();
+
     const posts = await this.findAll();
     const post = posts.find((post) => post.id === id);
 
