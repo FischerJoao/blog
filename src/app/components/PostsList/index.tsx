@@ -1,6 +1,7 @@
 import { postRepository } from "@/app/repositories/post/json-post-repository";
 import PostCoverImage from "../PostCoverImage";
 import PostHeading from "../PostHeading";
+import { formatDateTime } from "@/utils/format-datetime";
 
 export default async function PostsList() {
   const posts = await postRepository.findAll();
@@ -25,7 +26,7 @@ export default async function PostsList() {
 
             <div>
               <time className="text-sm" dateTime={post.createdAt}>
-                {post.createdAt}
+                {formatDateTime(post.createdAt)}
               </time>
               <PostHeading url={postLink} as="h2">
                 {post.title}
