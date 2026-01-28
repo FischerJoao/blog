@@ -1,21 +1,27 @@
 import { Suspense } from "react";
-import SpinLoader from "./components/SpinLoader/SpinLoader";
-import PostsList from "./components/PostsList/PostsList";
+import SpinLoader from "./components/SpinLoader";
+import PostsList from "./components/PostsList";
 import { Container } from "./components/Container";
+import Header from "./components/Header";
+import Footer from "./components/Footer";
+import Link from "next/link";
+import Image from "next/image";
+import PostHeading from "./components/PostHeading";
+import PostCoverImage from "./components/PostCoverImage";
+import { PostFeatured } from "./components/PostFeatured";
 
 export default async function Home() {
   return (
     <>
       <Container>
-        <header className="py-8 ">
-          <h1 className="text-3xl font-bold underline">Welcome to the Blog</h1>
-        </header>
+        <Header />
+        <Suspense fallback={<SpinLoader />}>
+          <PostFeatured />
+        </Suspense>
         <Suspense fallback={<SpinLoader />}>
           <PostsList />
         </Suspense>
-        <footer className="py-8">
-          <h1 className="text-3xl font-bold underline">foooter</h1>
-        </footer>
+        <Footer />
       </Container>
     </>
   );
